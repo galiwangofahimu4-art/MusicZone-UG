@@ -1,114 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Africa World Foundation | Home</title>
-<style>
-:root{--blue:#1769aa;--deep:#104c80;--pale:#eaf4fc;--ink:#183247;--muted:#607486;--line:#dce7ef}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);line-height:1.6}a{text-decoration:none;color:inherit}
-.wrap{width:min(1100px,91%);margin:auto}header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;flex-wrap:wrap}
-.brand{font-size:19px;font-weight:800;color:var(--deep)}.logo{display:inline-grid;place-items:center;background:var(--blue);color:#fff;width:38px;height:38px;border-radius:10px;margin-right:9px}
-.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:#40596d}
-.btn{display:inline-block;background:var(--blue);color:white;padding:12px 18px;border-radius:8px;font-weight:bold}
-.hero{background:#f0f7fc;padding:65px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
-.eyebrow{color:var(--blue);font-weight:bold;text-transform:uppercase;letter-spacing:.09em;font-size:12px}
-h1{font-size:clamp(38px,5vw,58px);line-height:1.1;margin:12px 0}h2{font-size:32px;line-height:1.2}
-p{color:var(--muted)}.hero img,.about img,.card img{width:100%;object-fit:cover;border-radius:15px}.hero img{height:350px}
-section{padding:65px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:14px;overflow:hidden}.card img{height:180px;border-radius:0}.card div{padding:18px}
-.about{background:#f7fbfe}.notice{background:#fff7e6;border:1px solid #f1d79c;padding:15px;border-radius:9px;color:#684d17;font-size:13px}
-.contact{background:var(--deep);color:white;padding:30px;border-radius:15px}.contact p{color:#e1eff9}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
-@media(max-width:700px){.grid,.cards{grid-template-columns:1fr}.hero img{height:250px}.links{gap:12px}.hero{padding:42px 0}}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MusicZone UG — discover and enjoy music shared with permission by artists and creators.">
+  <title>MusicZone UG | Discover Music</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #141c31; --panel2: #1b2740;
+      --text: #f5f7ff; --muted: #aab5ca; --accent: #42d6a4;
+      --accent2: #6e8cff; --line: rgba(255,255,255,.1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, 92%); margin: auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(11,16,32,.95); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -.5px; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 22px; color: var(--muted); font-size: .95rem; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 76px 0 58px; text-align: center; background: radial-gradient(ellipse at top, #23345d 0%, #0b1020 65%); }
+    .tag { display: inline-block; color: var(--accent); border: 1px solid rgba(66,214,164,.35); background: rgba(66,214,164,.08); padding: 7px 12px; border-radius: 999px; font-size: .82rem; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 20px 0 14px; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; line-height: 1.65; }
+    .search { display: flex; max-width: 650px; margin: auto; padding: 7px; background: white; border-radius: 14px; gap: 8px; }
+    .search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 12px; font-size: 1rem; color: #182033; }
+    .search button, .primary { border: 0; border-radius: 10px; background: var(--accent); color: #06251b; padding: 12px 20px; font-weight: 800; cursor: pointer; }
+    main { padding: 38px 0 70px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 8px 0 18px; }
+    h2 { margin: 0; font-size: 1.55rem; }
+    .sub { color: var(--muted); font-size: .92rem; margin-top: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px; }
+    .chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 9px 15px; cursor: pointer; }
+    .chip.active, .chip:hover { color: #06251b; background: var(--accent); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 16px; }
+    .art { height: 145px; border-radius: 12px; display: grid; place-items: center; font-size: 2.7rem; background: linear-gradient(135deg, #273c68, #3a235b); margin-bottom: 14px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .artist { color: var(--muted); font-size: .9rem; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 15px; }
+    .category { color: var(--accent); font-size: .8rem; }
+    .small-btn { border: 1px solid rgba(66,214,164,.45); background: transparent; color: var(--accent); padding: 8px 12px; border-radius: 9px; cursor: pointer; }
+    .small-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .empty { display: none; color: var(--muted); text-align: center; padding: 35px; background: var(--panel); border-radius: 14px; }
+    .notice { margin-top: 34px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); line-height: 1.6; font-size: .9rem; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; font-size: .88rem; }
+    footer .foot { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } nav { gap: 12px; font-size: .85rem; } }
+    @media (max-width: 520px) { .nav { align-items: flex-start; flex-direction: column; padding: 17px 0; } nav { flex-wrap: wrap; } .hero { padding: 55px 0 42px; } .search { flex-direction: column; background: transparent; padding: 0; } .search input { border-radius: 10px; } .grid { grid-template-columns: 1fr; } .section-head { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
 <body>
-<header><div class="wrap"><nav>
-<a class="brand" href="#home"><span class="logo">A</span>Africa World Foundation</a>
-<div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#programmes">Programmes</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
-</nav></div></header>
-<main>
-<section class="hero" id="home"><div class="wrap grid">
-<div><div class="eyebrow">Community • Opportunity • Hope</div><h1>Building brighter futures together.</h1>
-<p>Africa World Foundation is an independent community-support website concept focused on sharing useful information, encouraging local connections and highlighting opportunities.</p>
-<a class="btn" href="#about">Learn about us</a></div>
-<img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=1200&q=85" alt="Community volunteers working together">
-</div></section>
-<section id="about"><div class="wrap grid about">
-<img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1000&q=85" alt="Community activity">
-<div><div class="eyebrow">Who we are</div><h2>A bridge between people and possibility.</h2>
-<p>Our proposed goal is to make community-support information easier to understand and access, with honesty, respect and accountability at the centre of our work.</p>
-<div class="notice"><strong>Transparency notice:</strong> This is a demonstration website concept, not proof of a registered charity or active funding programme. No cash assistance is currently offered, and this website does not accept applications, donations or mobile-money payments.</div></div>
-</div></section>
-<section id="programmes"><div class="wrap"><div class="eyebrow">Our focus</div><h2>Areas we hope to support</h2><p>These are proposed themes only. Any real programme will be announced after it is established and verified.</p>
-<div class="cards">
-<article class="card"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" alt="Students in a classroom"><div><h3>Learning opportunities</h3><p>Information about educational resources and skills development.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="Community members together"><div><h3>Community wellbeing</h3><p>Encouraging local cooperation and sharing reliable support information.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="People collaborating"><div><h3>Skills and livelihoods</h3><p>Highlighting practical learning and ideas that build skills and confidence.</p></div></article>
-</div></div></section>
-<section id="faq" style="background:#f7fbfe"><div class="wrap"><div class="eyebrow">Questions</div><h2>Frequently asked questions</h2>
-<details><summary>Can I apply for money now?</summary><p>No. This is a website concept; there is no confirmed funding programme or open application process.</p></details>
-<details><summary>Do I need to pay a registration fee?</summary><p>No. Do not send money to anyone claiming to register you for assistance through this concept.</p></details>
-<details><summary>Are mobile-money payments active?</summary><p>No. No payment service is active. Any future process would require verified funding and authorised arrangements.</p></details>
-</div></section>
-<section id="contact"><div class="wrap contact"><div class="eyebrow" style="color:#b9dcf6">Stay connected</div><h2>Have a question or an idea?</h2><p>Official contact details will be published when verified contact channels are established.</p></div></section>
-</main>
-<footer><div class="wrap">© 2026 Africa World Foundation — independent website concept. Not affiliated with GiveDirectly or any other charity.</div></footer>
-</body></html>
-<section id="contact" style="padding:60px 20px;background:#fff;text-align:center;">
-  <h2 style="color:#123b70;">Contact Africa World Foundation</h2>
-  <p>We welcome enquiries about our community development mission.</p>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">MusicZone <span>UG</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
 
-  <div style="max-width:600px;margin:25px auto;padding:30px;background:#f1f6fc;border-radius:12px;">
-    <h3>Get in Touch</h3>
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">YOUR SOUND. YOUR ZONE.</span>
+      <h1>Discover music.<br><span style="color:var(--accent)">Feel every beat.</span></h1>
+      <p>Explore music from Ugandan and international artists. Find tracks that artists and rights-holders have made available to listen to and download.</p>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Search songs, artists or genres..." aria-label="Search music">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </section>
 
-    <p>
-      <strong>Phone:</strong><br>
-      <a href="tel:+256783596946">+256 783 596 946</a>
-    </p>
+  <main class="wrap" id="discover">
+    <div class="section-head">
+      <div><h2>Explore music</h2><div class="sub">A fresh place to discover your next favourite track.</div></div>
+    </div>
+    <div class="chips" id="categories">
+      <button class="chip active" data-category="All">All music</button>
+      <button class="chip" data-category="Afrobeats">Afrobeats</button>
+      <button class="chip" data-category="Gospel">Gospel</button>
+      <button class="chip" data-category="Hip-hop">Hip-hop</button>
+      <button class="chip" data-category="Amapiano">Amapiano</button>
+    </div>
 
-    <p>
-      <strong>Email:</strong><br>
-      <a href="mailto:galiwangofahimu4@gmail.com">
-        galiwangofahimu4@gmail.com
-      </a>
-    </p>
+    <div class="grid" id="musicGrid">
+      <article class="card" data-title="Ugandan sounds" data-artist="MusicZone UG" data-category="Afrobeats">
+        <div class="art" aria-hidden="true">🎧</div>
+        <h3>Ugandan Sounds</h3><div class="artist">Artist tracks coming soon</div>
+        <div class="meta"><span class="category">Afrobeats</span><button class="small-btn" disabled>Coming soon</button></div>
+      </article>
+      <article class="card" data-title="Praise and worship" data-artist="MusicZone UG" data-category="Gospel">
+        <div class="art" aria-hidden="true">🎹</div>
+        <h3>Praise &amp; Worship</h3><div class="artist">Artist tracks coming soon</div>
+        <div class="meta"><span class="category">Gospel</span><button class="small-btn" disabled>Coming soon</button></div>
+      </article>
+      <article class="card" data-title="Fresh hip hop" data-artist="MusicZone UG" data-category="Hip-hop">
+        <div class="art" aria-hidden="true">🎤</div>
+        <h3>Fresh Hip-hop</h3><div class="artist">Artist tracks coming soon</div>
+        <div class="meta"><span class="category">Hip-hop</span><button class="small-btn" disabled>Coming soon</button></div>
+      </article>
+      <article class="card" data-title="Amapiano selection" data-artist="MusicZone UG" data-category="Amapiano">
+        <div class="art" aria-hidden="true">💿</div>
+        <h3>Amapiano Selection</h3><div class="artist">Artist tracks coming soon</div>
+        <div class="meta"><span class="category">Amapiano</span><button class="small-btn" disabled>Coming soon</button></div>
+      </article>
+      <article class="card" data-title="East Africa mix" data-artist="MusicZone UG" data-category="Afrobeats">
+        <div class="art" aria-hidden="true">🌍</div>
+        <h3>East Africa Mix</h3><div class="artist">Artist tracks coming soon</div>
+        <div class="meta"><span class="category">Afrobeats</span><button class="small-btn" disabled>Coming soon</button></div>
+      </article>
+      <article class="card" data-title="New voices" data-artist="Independent artists" data-category="Gospel">
+        <div class="art" aria-hidden="true">✨</div>
+        <h3>New Voices</h3><div class="artist">Independent artists welcome</div>
+        <div class="meta"><span class="category">Gospel</span><button class="small-btn" disabled>Coming soon</button></div>
+      </article>
+    </div>
+    <div class="empty" id="emptyState">No matching music found. Try another search or category.</div>
 
-    <p><strong>Location:</strong> Uganda</p>
-  </div>
-</section>
+    <section class="notice" id="about">
+      <strong style="color:var(--text)">For artists and listeners</strong><br>
+      MusicZone UG will host tracks only when the artist, label or rights-holder has given permission, or when the music is otherwise legally available for distribution. Download links will be added after permissions are confirmed.
+    </section>
+  </main>
 
-<section id="support" style="padding:65px 20px;background:#f2f6fc;text-align:center;">
-  <h2>Support Our Mission</h2>
-  <p>
-    Your support can help strengthen communities,
-    expand opportunities and promote a better future across Africa.
-  </p>
+  <footer>
+    <div class="wrap foot"><span>© <span id="year"></span> MusicZone UG</span><span>Contact · Privacy · Terms</span></div>
+  </footer>
 
-  <h3>Ways to Support</h3>
-  <p>
-    Individuals, partners and organisations interested
-    in supporting our mission can contact our team
-    to discuss contribution arrangements.
-  </p>
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = [...document.querySelectorAll('.card')];
+    const chips = [...document.querySelectorAll('.chip')];
+    const emptyState = document.getElementById('emptyState');
+    let activeCategory = 'All';
 
-  <a href="https://wa.me/256783596946"
-     target="_blank"
-     style="display:inline-block;background:#168b54;color:white;
-     padding:14px 25px;border-radius:8px;text-decoration:none;
-     margin:10px;">
-     Contact Us on WhatsApp
-  </a>
+    function filterMusic() {
+      const term = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(card => {
+        const matchesText = (card.dataset.title + ' ' + card.dataset.artist + ' ' + card.dataset.category).toLowerCase().includes(term);
+        const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
+        const visible = matchesText && matchesCategory;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      });
+      emptyState.style.display = shown ? 'none' : 'block';
+    }
 
-  <a href="mailto:galiwangofahimu4@gmail.com"
-     style="display:inline-block;background:#174b83;color:white;
-     padding:14px 25px;border-radius:8px;text-decoration:none;
-     margin:10px;">
-     Email Our Team
-  </a>
-
-  <p style="font-size:13px;color:#555;margin-top:25px;">
-    Contribution arrangements and payment details will
-    be provided through verified and authorised channels.
-  </p>
-</section>
-
+    document.getElementById('searchForm').addEventListener('submit', event => {
+      event.preventDefault();
+      filterMusic();
+    });
+    searchInput.addEventListener('input', filterMusic);
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      activeCategory = chip.dataset.category;
+      chips.forEach(item => item.classList.toggle('active', item === chip));
+      filterMusic();
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
