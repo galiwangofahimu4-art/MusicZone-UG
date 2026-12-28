@@ -4,11 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>MusicZone UG | Discover Music</title>
+  <meta name="description" content="Discover music, artists and music videos from around the world with MusicZone UG.">
 
   <style>
     * {
       box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -20,7 +23,7 @@
 
     header {
       background: #1d1532;
-      padding: 24px 16px;
+      padding: 25px 16px;
       text-align: center;
       border-bottom: 2px solid #8b5cf6;
     }
@@ -28,11 +31,29 @@
     header h1 {
       margin: 0;
       color: #b99aff;
-      font-size: 30px;
+      font-size: 32px;
     }
 
     header p {
       color: #d5cde5;
+    }
+
+    nav {
+      margin-top: 20px;
+    }
+
+    nav a {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      margin: 5px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      background: #382653;
+    }
+
+    nav a:hover {
+      background: #8b5cf6;
     }
 
     main {
@@ -41,9 +62,11 @@
       margin: 30px auto;
     }
 
-    .search-box {
+    .search-box,
+    .info-section {
       background: #201932;
-      padding: 22px;
+      padding: 25px;
+      margin-bottom: 25px;
       border-radius: 14px;
     }
 
@@ -69,6 +92,15 @@
       background: #7041d8;
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #status {
+      color: #d5cde5;
+    }
+
     #ytResults {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -81,6 +113,10 @@
       padding: 12px;
       border-radius: 12px;
       cursor: pointer;
+    }
+
+    .yt-result:hover {
+      background: #382653;
     }
 
     .yt-result img {
@@ -104,10 +140,24 @@
       border-radius: 12px;
     }
 
+    .info-section h2 {
+      color: #b99aff;
+    }
+
+    .info-section p {
+      line-height: 1.7;
+      color: #e2dced;
+    }
+
+    .info-section a {
+      color: #b99aff;
+    }
+
     footer {
       text-align: center;
       padding: 25px;
       color: #b9aecb;
+      background: #1d1532;
       margin-top: 40px;
     }
 
@@ -120,19 +170,33 @@
       button {
         width: 100%;
       }
+
+      nav a {
+        margin: 4px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
+  <header id="home">
     <h1>🎵 MusicZone UG</h1>
     <p>Discover music from around the world</p>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#music">Music</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy Policy</a>
+    </nav>
   </header>
 
   <main>
-    <section class="search-box">
+
+    <!-- MUSIC SEARCH -->
+    <section class="search-box" id="music">
       <h2>Search Your Favourite Music</h2>
       <p>Search for songs, artists and music videos.</p>
 
@@ -142,21 +206,86 @@
         placeholder="Enter song or artist name..."
       >
 
-      <button id="searchButton" type="button">Search</button>
+      <button id="searchButton" type="button">
+        Search
+      </button>
 
       <p id="status" role="status"></p>
 
       <div id="ytResults"></div>
       <div id="ytPlayer"></div>
     </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="info-section">
+      <h2>About MusicZone UG</h2>
+
+      <p>
+        Welcome to MusicZone UG, a music discovery
+        platform designed to help visitors discover
+        artists, songs and music videos from around
+        the world.
+      </p>
+
+      <p>
+        Our goal is to make music discovery simple
+        and enjoyable for everyone.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="info-section">
+      <h2>Contact Us</h2>
+
+      <p>
+        Have a question, suggestion or feedback?
+        We would love to hear from you.
+      </p>
+
+      <p>
+        Email:galiwangofahimu4@gmail.com
+      </p>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="privacy" class="info-section">
+      <h2>Privacy Policy</h2>
+
+      <p>
+        MusicZone UG provides music discovery
+        through YouTube services.
+      </p>
+
+      <p>
+        When visitors use YouTube search and playback,
+        YouTube and Google may collect information
+        according to their own privacy policies.
+      </p>
+
+      <p>
+        Visitors can learn more through:
+        <a href="https://policies.google.com/privacy"
+           target="_blank" rel="noopener">
+          Google's Privacy Policy
+        </a>.
+      </p>
+
+      <p>
+        We will update this policy if our website's
+        data practices change.
+      </p>
+    </section>
+
   </main>
 
   <footer>
-    <p>© 2026 MusicZone UG. Discover music responsibly.</p>
+    <p>© 2026 MusicZone UG. All rights reserved.</p>
     <p>Music videos are played through YouTube.</p>
+    <p><a href="#privacy">Privacy Policy</a></p>
   </footer>
 
   <script>
+    // Replace with your newly created restricted API key.
     const API_KEY = "AIzaSyDOpRPyfe5_MVIpVTzqeI0sWXjWk0X8yJg";
 
     const searchInput = document.getElementById("ytSearch");
@@ -176,8 +305,8 @@
         return;
       }
 
-      if (API_KEY === "YOUR_NEW_API_KEY") {
-        status.textContent = "Please add your YouTube API key in the code.";
+      if (API_KEY === "PUT_YOUR_NEW_API_KEY_HERE") {
+        status.textContent = "Please add your YouTube API key.";
         return;
       }
 
@@ -207,7 +336,7 @@
         }
 
         if (!data.items || data.items.length === 0) {
-          status.textContent = "No videos found. Try another search.";
+          status.textContent = "No videos found.";
           return;
         }
 
@@ -216,13 +345,13 @@
         data.items.forEach(video => {
           const videoId = video.id.videoId;
           const title = video.snippet.title;
-          const thumbnail = video.snippet.thumbnails.medium.url;
+          const thumbnail =
+            video.snippet.thumbnails.medium.url;
 
           const item = document.createElement("div");
           item.className = "yt-result";
           item.tabIndex = 0;
           item.setAttribute("role", "button");
-          item.setAttribute("aria-label", "Play " + title);
 
           const image = document.createElement("img");
           image.src = thumbnail;
@@ -237,6 +366,7 @@
             playerArea.replaceChildren();
 
             const frame = document.createElement("iframe");
+
             frame.src =
               "https://www.youtube.com/embed/" +
               encodeURIComponent(videoId);
@@ -244,6 +374,7 @@
             frame.title = title;
             frame.allow =
               "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
             frame.allowFullscreen = true;
 
             playerArea.appendChild(frame);
