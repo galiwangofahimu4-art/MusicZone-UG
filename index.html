@@ -1,168 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MusicZone UG — discover and enjoy music shared with permission by artists and creators.">
-  <title>MusicZone UG | Discover Music</title>
-  <style>
-    :root {
-      --bg: #0b1020; --panel: #141c31; --panel2: #1b2740;
-      --text: #f5f7ff; --muted: #aab5ca; --accent: #42d6a4;
-      --accent2: #6e8cff; --line: rgba(255,255,255,.1);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, 92%); margin: auto; }
-    header { border-bottom: 1px solid var(--line); background: rgba(11,16,32,.95); }
-    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -.5px; }
-    .brand span { color: var(--accent); }
-    nav { display: flex; gap: 22px; color: var(--muted); font-size: .95rem; }
-    nav a:hover { color: var(--accent); }
-    .hero { padding: 76px 0 58px; text-align: center; background: radial-gradient(ellipse at top, #23345d 0%, #0b1020 65%); }
-    .tag { display: inline-block; color: var(--accent); border: 1px solid rgba(66,214,164,.35); background: rgba(66,214,164,.08); padding: 7px 12px; border-radius: 999px; font-size: .82rem; }
-    h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 20px 0 14px; }
-    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; line-height: 1.65; }
-    .search { display: flex; max-width: 650px; margin: auto; padding: 7px; background: white; border-radius: 14px; gap: 8px; }
-    .search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 12px; font-size: 1rem; color: #182033; }
-    .search button, .primary { border: 0; border-radius: 10px; background: var(--accent); color: #06251b; padding: 12px 20px; font-weight: 800; cursor: pointer; }
-    main { padding: 38px 0 70px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 8px 0 18px; }
-    h2 { margin: 0; font-size: 1.55rem; }
-    .sub { color: var(--muted); font-size: .92rem; margin-top: 7px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px; }
-    .chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 9px 15px; cursor: pointer; }
-    .chip.active, .chip:hover { color: #06251b; background: var(--accent); border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 16px; }
-    .art { height: 145px; border-radius: 12px; display: grid; place-items: center; font-size: 2.7rem; background: linear-gradient(135deg, #273c68, #3a235b); margin-bottom: 14px; }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .artist { color: var(--muted); font-size: .9rem; }
-    .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 15px; }
-    .category { color: var(--accent); font-size: .8rem; }
-    .small-btn { border: 1px solid rgba(66,214,164,.45); background: transparent; color: var(--accent); padding: 8px 12px; border-radius: 9px; cursor: pointer; }
-    .small-btn:disabled { opacity: .55; cursor: not-allowed; }
-    .empty { display: none; color: var(--muted); text-align: center; padding: 35px; background: var(--panel); border-radius: 14px; }
-    .notice { margin-top: 34px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); line-height: 1.6; font-size: .9rem; }
-    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; font-size: .88rem; }
-    footer .foot { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } nav { gap: 12px; font-size: .85rem; } }
-    @media (max-width: 520px) { .nav { align-items: flex-start; flex-direction: column; padding: 17px 0; } nav { flex-wrap: wrap; } .hero { padding: 55px 0 42px; } .search { flex-direction: column; background: transparent; padding: 0; } .search input { border-radius: 10px; } .grid { grid-template-columns: 1fr; } .section-head { align-items: flex-start; flex-direction: column; } }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#">MusicZone <span>UG</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#discover">Discover</a>
-        <a href="#categories">Categories</a>
-        <a href="#about">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="wrap">
-      <span class="tag">YOUR SOUND. YOUR ZONE.</span>
-      <h1>Discover music.<br><span style="color:var(--accent)">Feel every beat.</span></h1>
-      <p>Explore music from Ugandan and international artists. Find tracks that artists and rights-holders have made available to listen to and download.</p>
-      <form class="search" id="searchForm">
-        <input id="searchInput" type="search" placeholder="Search songs, artists or genres..." aria-label="Search music">
-        <button type="submit">Search</button>
-      </form>
-    </div>
-  </section>
-
-  <main class="wrap" id="discover">
-    <div class="section-head">
-      <div><h2>Explore music</h2><div class="sub">A fresh place to discover your next favourite track.</div></div>
-    </div>
-    <div class="chips" id="categories">
-      <button class="chip active" data-category="All">All music</button>
-      <button class="chip" data-category="Afrobeats">Afrobeats</button>
-      <button class="chip" data-category="Gospel">Gospel</button>
-      <button class="chip" data-category="Hip-hop">Hip-hop</button>
-      <button class="chip" data-category="Amapiano">Amapiano</button>
-    </div>
-
-    <div class="grid" id="musicGrid">
-      <article class="card" data-title="Ugandan sounds" data-artist="MusicZone UG" data-category="Afrobeats">
-        <div class="art" aria-hidden="true">🎧</div>
-        <h3>Ugandan Sounds</h3><div class="artist">Artist tracks coming soon</div>
-        <div class="meta"><span class="category">Afrobeats</span><button class="small-btn" disabled>Coming soon</button></div>
-      </article>
-      <article class="card" data-title="Praise and worship" data-artist="MusicZone UG" data-category="Gospel">
-        <div class="art" aria-hidden="true">🎹</div>
-        <h3>Praise &amp; Worship</h3><div class="artist">Artist tracks coming soon</div>
-        <div class="meta"><span class="category">Gospel</span><button class="small-btn" disabled>Coming soon</button></div>
-      </article>
-      <article class="card" data-title="Fresh hip hop" data-artist="MusicZone UG" data-category="Hip-hop">
-        <div class="art" aria-hidden="true">🎤</div>
-        <h3>Fresh Hip-hop</h3><div class="artist">Artist tracks coming soon</div>
-        <div class="meta"><span class="category">Hip-hop</span><button class="small-btn" disabled>Coming soon</button></div>
-      </article>
-      <article class="card" data-title="Amapiano selection" data-artist="MusicZone UG" data-category="Amapiano">
-        <div class="art" aria-hidden="true">💿</div>
-        <h3>Amapiano Selection</h3><div class="artist">Artist tracks coming soon</div>
-        <div class="meta"><span class="category">Amapiano</span><button class="small-btn" disabled>Coming soon</button></div>
-      </article>
-      <article class="card" data-title="East Africa mix" data-artist="MusicZone UG" data-category="Afrobeats">
-        <div class="art" aria-hidden="true">🌍</div>
-        <h3>East Africa Mix</h3><div class="artist">Artist tracks coming soon</div>
-        <div class="meta"><span class="category">Afrobeats</span><button class="small-btn" disabled>Coming soon</button></div>
-      </article>
-      <article class="card" data-title="New voices" data-artist="Independent artists" data-category="Gospel">
-        <div class="art" aria-hidden="true">✨</div>
-        <h3>New Voices</h3><div class="artist">Independent artists welcome</div>
-        <div class="meta"><span class="category">Gospel</span><button class="small-btn" disabled>Coming soon</button></div>
-      </article>
-    </div>
-    <div class="empty" id="emptyState">No matching music found. Try another search or category.</div>
-
-    <section class="notice" id="about">
-      <strong style="color:var(--text)">For artists and listeners</strong><br>
-      MusicZone UG will host tracks only when the artist, label or rights-holder has given permission, or when the music is otherwise legally available for distribution. Download links will be added after permissions are confirmed.
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot"><span>© <span id="year"></span> MusicZone UG</span><span>Contact · Privacy · Terms</span></div>
-  </footer>
-
-  <script>
-    const searchInput = document.getElementById('searchInput');
-    const cards = [...document.querySelectorAll('.card')];
-    const chips = [...document.querySelectorAll('.chip')];
-    const emptyState = document.getElementById('emptyState');
-    let activeCategory = 'All';
-
-    function filterMusic() {
-      const term = searchInput.value.trim().toLowerCase();
-      let shown = 0;
-      cards.forEach(card => {
-        const matchesText = (card.dataset.title + ' ' + card.dataset.artist + ' ' + card.dataset.category).toLowerCase().includes(term);
-        const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
-        const visible = matchesText && matchesCategory;
-        card.style.display = visible ? '' : 'none';
-        if (visible) shown++;
-      });
-      emptyState.style.display = shown ? 'none' : 'block';
-    }
-
-    document.getElementById('searchForm').addEventListener('submit', event => {
-      event.preventDefault();
-      filterMusic();
-    });
-    searchInput.addEventListener('input', filterMusic);
-    chips.forEach(chip => chip.addEventListener('click', () => {
-      activeCategory = chip.dataset.category;
-      chips.forEach(item => item.classList.toggle('active', item === chip));
-      filterMusic();
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MusicZone UG</title>
+<style>
+:root{--bg:#0b0b14;--panel:#171725;--text:#f7f7fb;--muted:#aaaabd;--accent:#a78bfa;--mint:#35d6b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}.wrap{width:min(1100px,92%);margin:auto}
+header{border-bottom:1px solid #ffffff20}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.4rem;font-weight:800}.brand span{color:var(--mint)}nav{display:flex;gap:20px}a{color:inherit;text-decoration:none}nav a{color:var(--muted)}
+.hero{text-align:center;padding:65px 0;background:linear-gradient(120deg,#28184b,#11182d 60%,#103c37)}.hero small{color:var(--mint);letter-spacing:2px;font-weight:bold}.hero h1{font-size:clamp(2.3rem,6vw,4rem);margin:15px 0}.hero p{color:var(--muted);max-width:600px;margin:0 auto 24px;line-height:1.6}
+.search{display:flex;gap:8px;max-width:650px;margin:auto}.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:10px;font-size:1rem}.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--mint);font-weight:bold;cursor:pointer}
+main{padding:35px 0 60px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.chip{padding:9px 15px;border:1px solid #ffffff25;border-radius:30px;background:var(--panel);color:var(--muted);cursor:pointer}.chip.active{background:var(--accent);color:#170d2b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid #ffffff18;border-radius:16px;padding:16px}.cover{height:125px;border-radius:12px;background:linear-gradient(135deg,#493477,#175b58);display:grid;place-items:center;font-size:2.8rem;margin-bottom:13px}.card h3{margin:0 0 6px}.artist{color:var(--muted);font-size:.9rem}.card audio{width:100%;margin-top:12px}.download{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:9px;background:var(--accent);color:#170d2b;font-weight:bold}.empty,.note{padding:20px;background:var(--panel);border-radius:12px;color:var(--muted);line-height:1.6}.empty{display:none;text-align:center}.note{margin-top:28px;border:1px solid #ffffff20}footer{padding:24px 0;border-top:1px solid #ffffff20;color:var(--muted)}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.nav{padding:15px 0;align-items:flex-start;gap:12px;flex-direction:column}.search{flex-direction:column}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="#">MusicZone <span>UG</span></a><nav><a href="#music">Discover</a><a href="#categories">Categories</a><a href="#about">About</a></nav></div></header>
+<section class="hero"><div class="wrap"><small>YOUR SOUND. YOUR ZONE.</small><h1>Discover music.<br><span style="color:var(--mint)">Feel every beat.</span></h1><p>Explore music from Ugandan, African and international independent artists.</p><form class="search" id="searchForm"><input id="searchInput" placeholder="Search song, artist or genre..." aria-label="Search music"><button class="btn">Search</button></form></div></section>
+<main class="wrap" id="music"><h2>Music library</h2><p style="color:var(--muted)">Play a track or download an authorised audio file.</p>
+<div class="chips" id="categories"><button class="chip active" data-category="All">All music</button><button class="chip" data-category="Afrobeats">Afrobeats</button><button class="chip" data-category="Gospel">Gospel</button><button class="chip" data-category="Hip-hop">Hip-hop</button><button class="chip" data-category="Amapiano">Amapiano</button><button class="chip" data-category="Reggae">Reggae</button></div>
+<div class="grid" id="musicGrid"></div><div class="empty" id="emptyState"></div>
+<div class="note" id="about"><strong style="color:white">For artists and listeners</strong><br>Only publish music you created or have permission to distribute. Add authorised MP3 files to <code>assets/music/</code> in your website repository, then add each file's details to the song list in this page.</div></main>
+<footer><div class="wrap">© <span id="year"></span> MusicZone UG · Music shared with permission.</div></footer>
+<script>
+// Add each authorised MP3 here. Example:
+// {title:"My Song",artist:"Artist Name",genre:"Afrobeats",file:"assets/music/my-song.mp3",emoji:"🎵"}
+const songs = [];
+const grid=document.getElementById('musicGrid'),search=document.getElementById('searchInput'),empty=document.getElementById('emptyState');
+let category='All';
+function render(){
+ const term=search.value.trim().toLowerCase();
+ const list=songs.filter(s=>(`${s.title} ${s.artist} ${s.genre}`).toLowerCase().includes(term)&&(category==='All'||s.genre===category));
+ grid.innerHTML='';
+ list.forEach(s=>{
+  const card=document.createElement('article');card.className='card';
+  const cover=document.createElement('div');cover.className='cover';cover.textContent=s.emoji||'🎧';
+  const title=document.createElement('h3');title.textContent=s.title;
+  const artist=document.createElement('div');artist.className='artist';artist.textContent=s.artist+' · '+s.genre;
+  const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=s.file;
+  const link=document.createElement('a');link.className='download';link.href=s.file;link.download='';link.textContent='⬇ Download MP3';
+  card.append(cover,title,artist,audio,link);grid.append(card);
+ });
+ empty.style.display=list.length?'none':'block';
+ empty.textContent=songs.length?'No matching songs. Try another search or category.':'No songs have been added yet. Add an authorised MP3 file and its details to the songs list in this page.';
+}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();render()});
+search.addEventListener('input',render);
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()}));
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script></body></html>
