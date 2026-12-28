@@ -187,3 +187,133 @@ function playMusic() {
 
 </body>
 </html>
+
+<section id="youtube-music">
+  <h2>Search Music on YouTube</h2>
+
+  <input id="ytSearch" placeholder="Search songs or artists...">
+  <button onclick="searchYouTube()">Search</button>
+
+  <div id="ytResults"></div>
+
+  <div id="ytPlayer"></div>
+</section>
+
+<style>
+#youtube-music {
+  padding: 25px;
+  background: #171326;
+  color: white;
+  border-radius: 15px;
+  margin: 20px;
+}
+#youtube-music input {
+  padding: 12px;
+  width: 65%;
+  max-width: 400px;
+}
+#youtube-music button {
+  padding: 12px;
+  background: #8b5cf6;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+.yt-result {
+  padding: 12px;
+  margin: 10px 0;
+  background: #29213c;
+  cursor: pointer;
+}
+.yt-result img {
+  width: 120px;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+#ytPlayer iframe {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+</style>
+
+<script>
+const API_KEY = "PASTE_YOUR_API_KEY_HERE";
+
+async function searchYouTube() {
+  const query = document.getElementById("ytSearch").value.trim();
+  const results = document.getElementById("ytResults");
+
+  if (!query) {
+    results.textContent = "Enter a song or artist name.";
+    return;
+  }
+
+  results.textContent = "Searching YouTube...";
+
+  try {
+    const url = new URL(
+      "https://www.googleapis.com/youtube/v3/search"
+    );
+
+    url.search = new URLSearchParams({
+      part: "snippet",
+      q: query,
+      type: "video",
+      maxResults: "10",
+      key: API_KEY
+    });
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error?.message || "Search failed");
+    }
+
+    results.innerHTML = "";
+
+    if (!data.items || data.items.length === 0) {
+      results.textContent = "No videos found.";
+      return;
+    }
+
+    data.items.forEach(video => {
+      const id = video.id.videoId;
+      const title = video.snippet.title;
+      const thumbnail = video.snippet.thumbnails.medium.url;
+
+      const item = document.createElement("div");
+      item.className = "yt-result";
+
+      const image = document.createElement("img");
+      image.src = thumbnail;
+      image.alt = "";
+
+      const name = document.createElement("span");
+      name.textContent = title;
+
+      item.append(image, name);
+
+      item.onclick = () => {
+        document.getElementById("ytPlayer").innerHTML = "";
+
+        const player = document.createElement("iframe");
+        player.src = "https://www.youtube.com/embed/" + id;
+        player.title = title;
+        player.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        player.allowFullscreen = true;
+
+        document.getElementById("ytPlayer").appendChild(player);
+      };
+
+      results.appendChild(item);
+    });
+
+  } catch (error) {
+    results.textContent = "Error: " + error.message;
+  }
+}
+</script>
